@@ -1,0 +1,19 @@
+<template>
+        <div class="donation-form">
+            <h1>Make a Donation</h1>
+            <lightning-input class="form-input" label="Full Name" value={donorName} onchange={handleInput}></lightning-input>
+            <lightning-input class="form-input" label="Email" type="email" value={email} onchange={handleInput}></lightning-input>
+            <lightning-input class="form-input" label="Amount" type="number" value={amount} onchange={handleInput}></lightning-input>
+            <!--<lightning-input class="form-input" type="checkbox" label="Anonymous" onchange={handleInput}></lightning-input>-->
+            
+            <!--<div lwc:dom="manual" id="paypal-container-CS9MUWSJ7U8KW"></div>-->
+            <div class="button-container">
+                <button class="paypal-button" onclick={handleSubmit}>
+                    <img src={paypalLogo} class="paypal-logo" />
+                </button>
+            </div>
+            <template if:true={message}>
+                <p>{message}</p>
+            </template>
+        </div>
+</template>

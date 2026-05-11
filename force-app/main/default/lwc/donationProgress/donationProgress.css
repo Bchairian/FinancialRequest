@@ -1,0 +1,90 @@
+.sidebar-container {
+    padding: 15px;
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 500px;
+}
+
+.progress-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 20px;
+    border-radius: 8px;
+    position: relative;
+}
+
+.progress-summary {
+    display: flex;
+    align-items: center;
+    flex-grow: 1;
+    position: relative;
+}
+
+.progress-text {
+    margin-right: 10px;
+    text-align: left;
+    flex: 1;
+}
+
+.amount-raised {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: #000000;
+    margin: 0;
+}
+
+.target-info {
+    font-size: 0.9rem;
+    color: #6b6b6b;
+    margin: 0;
+}
+
+.donor-list {
+    max-height: 160px;
+    overflow-y: auto;
+    list-style-type: none;
+    padding: 0;
+}
+
+.donor-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 10px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.donor-name {
+    font-weight: bold;
+    color: #000000;
+}
+
+.donor-amount {
+    color: #28a745;
+}
+
+.progress-ring-container {
+    position: relative;
+    display: inline-block;
+}
+
+.progress-ring {
+    transform: scale(3);
+    position: absolute;
+    right: 20px;
+    top: 185%;
+    transform: scale(3) translateY(-50%);
+    flex-shrink: 0;
+}
+
+.ring-percentage {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -35%);
+    font-size: 0.9rem;
+    color: #6b6b6b;
+    text-align: center;
+}

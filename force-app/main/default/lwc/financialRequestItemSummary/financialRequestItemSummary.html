@@ -1,0 +1,184 @@
+<template>
+    <lightning-card title="Request Items Summary" icon-name="standard:expense_report">
+        <!-- Header Actions -->
+        <div slot="actions">
+            <lightning-button-icon 
+                icon-name="utility:refresh" 
+                alternative-text="Refresh" 
+                title="Refresh"
+                onclick={handleRefresh}>
+            </lightning-button-icon>
+        </div>
+
+        <!-- Loading Spinner -->
+        <template if:true={isLoading}>
+            <div class="slds-is-relative spinner-container">
+                <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <!-- Empty State -->
+        <template if:false={hasData}>
+            <template if:false={isLoading}>
+                <div class="empty-state">
+                    <lightning-icon icon-name="utility:table" size="large" class="empty-icon"></lightning-icon>
+                    <p class="empty-text">No request items found</p>
+                    <p class="empty-subtext">Add items using the "Add Request Items" button</p>
+                </div>
+            </template>
+        </template>
+
+        <!-- Summary Table -->
+        <template if:true={hasData}>
+            <div class="table-container">
+                <template for:each={groupedData} for:item="group">
+                    <div key={group.key} class="group-section">
+                        <!-- Group Header -->
+                        <div class="group-header">
+                            <template if:true={group.isLocation}>
+                                <lightning-icon icon-name="utility:location" size="x-small" class="group-icon"></lightning-icon>
+                            </template>
+                            <template if:true={group.isProgram}>
+                                <lightning-icon icon-name="utility:strategy" size="x-small" class="group-icon"></lightning-icon>
+                            </template>
+                            <span class="group-name">{group.name}</span>
+                        </div>
+
+                        <!-- Group Table -->
+                        <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                            <thead>
+                                <tr class="slds-line-height_reset">
+                                    <th class="slds-text-align_center th-sequence" scope="col">
+                                        <span class="slds-truncate" title="#">#</span>
+                                    </th>
+                                    <th scope="col">
+                                        <span class="slds-truncate" title="Expense Item">Expense Item</span>
+                                    </th>
+                                    <th class="slds-text-align_right th-amount" scope="col">
+                                        <span class="slds-truncate" title="Amount">Amount</span>
+                                    </th>
+                                    <th scope="col">
+                                        <span class="slds-truncate" title="Description">Description</span>
+                                    </th>
+                                    <th class="slds-text-align_center th-actions" scope="col">
+                                        <span class="slds-assistive-text">Actions</span>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={group.items} for:item="item">
+                                    <tr key={item.id} class="item-row">
+                                        <td class="slds-text-align_center" data-label="#">
+                                            <span class="sequence-badge">{item.sequence}</span>
+                                        </td>
+                                        <td data-label="Expense Item">
+                                            <div class="slds-truncate expense-name" title={item.expenseName}>{item.expenseName}</div>
+                                        </td>
+                                        <td class="slds-text-align_right amount-cell" data-label="Amount">
+                                            <lightning-formatted-number 
+                                                value={item.amount} 
+                                                format-style="decimal"
+                                                minimum-fraction-digits="0"
+                                                maximum-fraction-digits="0">
+                                            </lightning-formatted-number>
+                                        </td>
+                                        <td data-label="Description">
+                                            <div class="slds-truncate description-text" title={item.description}>{item.description}</div>
+                                        </td>
+                                        <td class="slds-text-align_center" data-label="Actions">
+                                            <lightning-button-menu 
+                                                alternative-text="Show Actions"
+                                                icon-size="x-small"
+                                                menu-alignment="right"
+                                                variant="border-filled">
+                                                <lightning-menu-item 
+                                                    value="edit" 
+                                                    label="Edit"
+                                                    prefix-icon-name="utility:edit"
+                                                    data-id={item.id}
+                                                    onclick={handleEdit}>
+                                                </lightning-menu-item>
+                                                <lightning-menu-item 
+                                                    value="delete" 
+                                                    label="Delete"
+                                                    prefix-icon-name="utility:delete"
+                                                    data-id={item.id}
+                                                    data-name={item.name}
+                                                    onclick={handleDeleteClick}>
+                                                </lightning-menu-item>
+                                            </lightning-button-menu>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+
+                        <!-- Subtotal -->
+                        <div class="subtotal-row">
+                            <span class="subtotal-label">Sub Total</span>
+                            <span class="subtotal-amount">
+                                <lightning-formatted-number 
+                                    value={group.subtotal} 
+                                    format-style="decimal"
+                                    minimum-fraction-digits="0"
+                                    maximum-fraction-digits="0">
+                                </lightning-formatted-number> FCFA
+                            </span>
+                        </div>
+                    </div>
+                </template>
+
+                <!-- Grand Total -->
+                <div class="grand-total-row">
+                    <span class="grand-total-label">Grand Total</span>
+                    <span class="grand-total-amount">
+                        <lightning-formatted-number 
+                            value={grandTotal} 
+                            format-style="decimal"
+                            minimum-fraction-digits="0"
+                            maximum-fraction-digits="0">
+                        </lightning-formatted-number> FCFA
+                    </span>
+                </div>
+            </div>
+        </template>
+    </lightning-card>
+
+    <!-- Delete Confirmation Modal -->
+    <template if:true={showDeleteModal}>
+        <section role="dialog" tabindex="-1" aria-labelledby="delete-modal-heading" aria-modal="true" class="slds-modal slds-fade-in-open slds-modal_small">
+            <div class="slds-modal__container modal-container">
+                <header class="slds-modal__header modal-header">
+                    <lightning-button-icon 
+                        icon-name="utility:close" 
+                        alternative-text="Close" 
+                        size="medium"
+                        variant="bare-inverse"
+                        class="slds-modal__close"
+                        onclick={closeDeleteModal}>
+                    </lightning-button-icon>
+                    <h2 id="delete-modal-heading" class="slds-modal__title modal-title">Delete Item</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium" id="delete-modal-content">
+                    <p>Are you sure you want to delete <strong>{itemToDelete.name}</strong>?</p>
+                    <p class="slds-text-color_error slds-m-top_small">This action cannot be undone.</p>
+                </div>
+                <footer class="slds-modal__footer">
+                    <lightning-button 
+                        label="Cancel" 
+                        onclick={closeDeleteModal}
+                        disabled={isDeleting}>
+                    </lightning-button>
+                    <lightning-button 
+                        variant="destructive" 
+                        label="Delete" 
+                        onclick={confirmDelete}
+                        disabled={isDeleting}
+                        class="slds-m-left_x-small">
+                    </lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

@@ -1,0 +1,22 @@
+.thank-you-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh; /* Full-screen height */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-image: var(--lwc-backgroundImage); /* Inline background image applied */
+    text-align: center;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+.thank-you-message {
+    font-size: 3rem;
+    margin: 0;
+}
+
+.thank-you-subtext {
+    font-size: 1.2rem;
+    margin-top: 10px;
+}

@@ -1,0 +1,46 @@
+<template>
+    <div class="container">
+        <!-- Project Description Section -->
+        <!-- <div class="project-info">
+            <img src={staticResourceUrl} alt="Project Image" class="project-image" />
+            <lightning-formatted-rich-text value={projectDescription}></lightning-formatted-rich-text>
+      
+        </div> -->
+
+        <div class="project-info">
+            <div class="description-container">
+                <lightning-formatted-rich-text value={projectDescription}></lightning-formatted-rich-text>
+            </div>
+            <div class="image-container">
+                <img src={staticResourceUrl} alt="Project Image" class="project-image" />
+            </div>
+        </div>
+
+        <div class="content">
+            <!-- Left Side: Donation Form -->
+            <div class="form-section">
+                <lightning-card title="Donate to the Project">
+                    <div class="form-group">
+                        <lightning-input type="checkbox" label="Anonymous" onchange={handleCheckboxChange}></lightning-input>
+                    </div>
+                    <div class="form-group">
+                        <lightning-input type="text" label="First Name" value={firstName} onchange={handleInputChange} data-field="firstName"></lightning-input>
+                    </div>
+                    <div class="form-group">
+                        <lightning-input type="text" label="Last Name" value={lastName} onchange={handleInputChange} data-field="lastName"></lightning-input>
+                    </div>
+                    <div class="form-group">
+                        <lightning-input type="email" label="Email" value={email} onchange={handleInputChange} data-field="email"></lightning-input>
+                    </div>
+                    <lightning-button label="Submit" variant="brand" onclick={handleSubmit}></lightning-button>
+                </lightning-card>
+            </div>
+
+            <!-- Right Side: PayPal Widget -->
+            <div class="paypal-section">
+                <!-- <iframe src="https://www.paypal.com/path/to/your/widget" class="paypal-widget"></iframe> -->
+                 <div class="slds-align_absolute-center">PAY PAL WIDGET</div>
+            </div>
+        </div>
+    </div>
+</template>

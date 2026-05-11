@@ -1,0 +1,43 @@
+<template>
+    <div class="sidebar-container">
+        <!-- Donation Progress -->
+        <div class="progress-container">
+            <div class="progress-summary">
+                <div class="progress-text">
+                    <p class="amount-raised">€{progressAmount} raised</p>
+                    <p class="target-info">€{progressTarget} target · {totalDonations} donations</p>
+                </div>
+                 <div class="progress-ring-container">
+                    <lightning-progress-ring value={progressValue} variant="success" class="progress-ring"></lightning-progress-ring>
+                    <div class="ring-percentage">{progressValue}%</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Donor Tabs -->
+        <div class="tabs-container">
+            <lightning-tabset>
+                <lightning-tab label="All Donors">
+                    <ul class="donor-list all-donors">
+                        <template for:each={allDonors} for:item="donor">
+                            <li key={donor.Id}>
+                                <span class="donor-name">{donor.Name}</span>
+                                <span class="donor-amount">€{donor.Amount}</span>
+                            </li>
+                        </template>
+                    </ul>
+                </lightning-tab>
+                <lightning-tab label="Top Donors">
+                    <ul class="donor-list top-donors">
+                        <template for:each={topDonors} for:item="donor">
+                            <li key={donor.Id}>
+                                <span class="donor-name">{donor.Name}</span>
+                                <span class="donor-amount">€{donor.Amount}</span>
+                            </li>
+                        </template>
+                    </ul>
+                </lightning-tab>
+            </lightning-tabset>
+        </div>
+    </div>
+</template>
